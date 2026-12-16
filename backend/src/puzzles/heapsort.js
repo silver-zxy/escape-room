@@ -1,4 +1,4 @@
-const ANZAHL = 8;
+const ANZAHL = 9;
 
 /**
  * Prüft das Ergebnis: Heap leer und acht Zahlen von 0 bis 100 aufsteigend sortiert.
