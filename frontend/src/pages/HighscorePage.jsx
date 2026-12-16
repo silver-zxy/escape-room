@@ -10,25 +10,21 @@ export function HighscorePage() {
   const [scores, setScores] = useState(null);
   const [meldung, setMeldung] = useState(null);
 
-  async function laden() {
+  async function handleEintragen() {
     try {
+      const { seconds } = await ausfuehren(trageZeitEin);
+      setMeldung({ text: `Eingetragen: ${formatiereZeit(seconds)}`, ok: true });
       setScores((await ladeBestenliste()).scores);
     } catch (err) {
       setMeldung({ text: err.message, ok: false });
     }
   }
 
-  async function handleEintragen() {
-    try {
-      const { seconds } = await ausfuehren(trageZeitEin);
-      setMeldung({ text: `Eingetragen: ${formatiereZeit(seconds)}`, ok: true });
-      await laden();
-    } catch (err) {
-      setMeldung({ text: err.message, ok: false });
-    }
-  }
-
-  useEffect(() => { laden(); }, []);
+  useEffect(() => {
+    ladeBestenliste()
+      .then((daten) => setScores(daten.scores))
+      .catch((err) => setMeldung({ text: err.message, ok: false }));
+  }, []);
 
   return (
     <section className="blatt">

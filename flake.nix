@@ -99,6 +99,11 @@
             npm test --prefix backend
           '';
 
+          lint = skript "escape-room-lint" "ESLint für Backend und Frontend" ''
+            npm install --no-audit --no-fund
+            npm run lint
+          '';
+
           server = {
             type = "app";
             program = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.default;

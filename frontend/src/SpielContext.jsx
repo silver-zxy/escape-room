@@ -41,7 +41,10 @@ export function SpielProvider({ children }) {
 
   useEffect(() => {
     if (!api.hatZugang()) return;
-    ausfuehren(api.ladeSpielstand).catch(() => {}).finally(() => setLaedt(false));
+    api.ladeSpielstand()
+      .then((daten) => setSpielstand(daten.spielstand))
+      .catch((err) => { if (err.status === 401) api.vergissZugang(); })
+      .finally(() => setLaedt(false));
   }, []);
 
   return (
