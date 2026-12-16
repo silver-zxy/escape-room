@@ -89,3 +89,12 @@ frontend/src/
   services/api.js  alle API-Aufrufe
   data/            Stationen und Vorlesungsnotizen
 ```
+
+## Mitarbeiten
+
+Auf `master` kommt nichts direkt. Für jede Änderung:
+
+1. `git switch master && git pull`
+2. `git switch -c mein-thema`
+3. Ändern, committen und mit `git push -u origin mein-thema` hochladen
+4. Pull Request öffnen und mergen, sobald `lint`, `test` und `build` grün sind
