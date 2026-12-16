@@ -26,6 +26,7 @@ Die Flake bringt Node.js mit.
 |---|---|
 | `nix run` | installiert die Pakete, startet Backend und Frontend und öffnet den Browser |
 | `nix run .#test` | Backend-Tests |
+| `nix run .#lint` | ESLint |
 | `nix run .#server` | baut alles und startet die fertige Anwendung auf Port 3000 |
 | `nix develop` | Shell mit Node.js, npm und sqlite3 |
 | `nix build` | baut die fertige Anwendung nach `result/` |
@@ -36,8 +37,11 @@ Bei `nix run .#server` liegt die Datenbank in `~/.local/share/escape-room/`, son
 ## Testen
 
 ```bash
+npm install && npm run lint   # ESLint, im Hauptordner
 cd backend && npm test
 ```
+
+Bei jedem Pull Request prüft GitHub Actions Linter, Tests und Frontend-Build (`.github/workflows/ci.yml`).
 
 ## Ausliefern
 
