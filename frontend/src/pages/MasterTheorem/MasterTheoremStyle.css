@@ -1,0 +1,182 @@
+.mastertheorem-page {
+    --bg-page: #f1f5f9;
+    --bg-card: rgb(255 255 255);
+    --bg-formula: #f8fafc;
+    --text-main: #f3f1f9;
+    --text-muted: #ffffff;
+    --border: rgb(0 0 0 / 0);
+    --primary: #000000;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --error: #dc2626;
+    --error-bg: #fef2f2;
+
+    width: 100%;
+    max-width: 680px;
+
+    margin: 0 auto;
+    color: var(--text-main);
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* Kopfbereich */
+.mastertheorem-page .game-header,
+.mastertheorem-page .raetsel-kopf {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.mastertheorem-page .game-header h1,
+.mastertheorem-page .raetsel-kopf h1,
+.mastertheorem-page .raetsel-kopf h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.mastertheorem-page .subtitle,
+.mastertheorem-page .aufgabe {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Liste der 3 Gleichungen */
+.mastertheorem-page .equations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Einzelne Aufgabenkarte */
+.mastertheorem-page .equation-card,
+.mastertheorem-page .teil {
+    background-color: var(--bg-card);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease;
+}
+
+/* Zustände der Karte basierend auf API-Rückgabe (valid: true / false) */
+.mastertheorem-page .equation-card.is-valid,
+.mastertheorem-page .teil.fertig {
+    border-color: var(--success);
+    background-color: var(--success-bg);
+}
+
+.mastertheorem-page .equation-card.is-invalid {
+    border-color: var(--error);
+    background-color: var(--error-bg);
+}
+
+.mastertheorem-page .equation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.mastertheorem-page .equation-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+}
+
+.mastertheorem-page .formel,
+.mastertheorem-page .formula {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.15rem;
+    font-weight: bold;
+    background-color: var(--bg-formula);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Dropdown + Button nebeneinander */
+.mastertheorem-page .control-row,
+.mastertheorem-page .zeile {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.mastertheorem-page .solution-select,
+.mastertheorem-page .zeile select {
+    flex: 1;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.mastertheorem-page .solution-select:focus,
+.mastertheorem-page .zeile select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.mastertheorem-page .check-btn,
+.mastertheorem-page .primaer {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.mastertheorem-page .haken {
+    margin-left: 0.6rem;
+    background-color: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+}
+
+.mastertheorem-page .check-btn:hover,
+.mastertheorem-page .primaer:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Feedback-Text unter dem Dropdown */
+.mastertheorem-page .feedback-msg,
+.mastertheorem-page .meldung {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.mastertheorem-page .equation-card.is-valid .feedback-msg {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.mastertheorem-page .equation-card.is-invalid .feedback-msg {
+    color: var(--error);
+    font-weight: 600;
+}

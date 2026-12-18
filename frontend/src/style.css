@@ -6,17 +6,20 @@
   --blau: #005a9c;
   --linie: #222;
   --grau: #5b6462;
-  --wand: #e3e8e7;
+  --wand: #ffffff;
   --formel: "Cambria Math", "STIX Two Text", "STIX Two Math", "DejaVu Serif", serif;
   font-family: "Barlow", sans-serif;
   font-size: 17px;
   line-height: 1.5;
   color: #000;
-  background: var(--wand);
+  background: var(--wand); /* Weiß*/
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body
+{
+  margin: 0;
+}
 h1, h2 { line-height: 1.15; margin: 0 0 0.6em; }
 h1 { font-size: 2rem; }
 h2 { font-size: 1.4rem; }
@@ -42,7 +45,8 @@ code { font-family: var(--formel); white-space: nowrap; }
 .kopf button { background: none; border: 1px solid #fff; padding: 0.2rem 0.7rem; }
 .kopf button:hover { background: var(--rettung-dunkel); }
 
-main { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+#root {width: 100%; }
+main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .blatt { background: #fff; padding: 2rem; }
 .schmal { max-width: 480px; margin: 0 auto; }
 
@@ -52,8 +56,8 @@ button, .knopf {
   padding: 0.45rem 1rem;
   border: 1px solid var(--linie);
   border-radius: 3px;
-  background: #fff;
-  color: #000;
+  background: rgb(0 0 0 / 0.38);
+  color: #ffffff;
   cursor: pointer;
 }
 button:where(:hover:not(:disabled)) { background: var(--wand); }

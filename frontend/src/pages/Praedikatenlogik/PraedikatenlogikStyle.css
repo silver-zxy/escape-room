@@ -1,0 +1,138 @@
+.praedikatenlogik-page {
+    max-width: 850px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    color: #1e293b;
+}
+
+.praedikatenlogik-page h2 {
+    margin-top: 0;
+    color: #0f172a;
+}
+
+/* Hauptformel (.formel in PraedikatenlogikPage.jsx) */
+.praedikatenlogik-page .formel {
+    background-color: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.25rem 0 1.5rem;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-family: "Courier New", Courier, monospace;
+    word-break: break-word;
+}
+
+/* Aufgaben-Blöcke (.teil in FormelFeld.jsx) */
+.praedikatenlogik-page .teil {
+    margin-bottom: 1.4rem;
+}
+
+.praedikatenlogik-page .teil label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+}
+
+/* Badge für erledigte Teilaufgabe (.haken in FormelFeld.jsx) */
+.praedikatenlogik-page .haken {
+    background-color: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #22c55e;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* Eingabefeld + Prüfen-Button (.zeile in FormelFeld.jsx) */
+.praedikatenlogik-page .zeile {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.praedikatenlogik-page .zeile input {
+    flex: 1;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.praedikatenlogik-page .zeile input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Grüner Prüfen-Button (.primaer in FormelFeld.jsx) */
+.praedikatenlogik-page .primaer {
+    padding: 0.65rem 1.2rem;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.praedikatenlogik-page .primaer:hover {
+    background-color: #15803d;
+}
+
+/* Sonderzeichen-Leiste (.symbole in FormelFeld.jsx) */
+.praedikatenlogik-page .symbole {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.praedikatenlogik-page .symbole button {
+    padding: 0.4rem 0.9rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    background-color: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.praedikatenlogik-page .symbole button:hover {
+    background-color: #cbd5e1;
+}
+
+/* Rückmeldungs-Box (.meldung in Meldung.jsx) */
+.praedikatenlogik-page .meldung {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.praedikatenlogik-page .meldung.fehler,
+.praedikatenlogik-page .meldung.falsch {
+    background-color: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #b91c1c;
+}
+
+.praedikatenlogik-page .meldung.erfolg,
+.praedikatenlogik-page .meldung.richtig {
+    background-color: #f0fdf4;
+    border: 1px solid #22c55e;
+    color: #15803d;
+}

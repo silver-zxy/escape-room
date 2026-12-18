@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { FormelFeld } from '../components/FormelFeld.jsx';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefePraedikatenlogik } from '../services/api.js';
-import { usePruefung, useSpiel } from '../SpielContext.jsx';
+import { FormelFeld } from '../../components/FormelFeld.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefePraedikatenlogik } from '../../services/api.js';
+import { usePruefung, useSpiel } from '../../SpielContext.jsx';
+import './PraedikatenlogikStyle.css'
 
 const SYMBOLE = ['∀', '∃', '∧', '∨', '¬', '(', ')'];
 
@@ -15,6 +16,7 @@ export function PraedikatenlogikPage() {
   const [meldung, pruefen] = usePruefung();
 
   return (
+      <div className= "praedikatenlogik-page">
     <RaetselSeite
       id="praedikatenlogik"
       aufgabe="Bringe die Formel in die bereinigte Pränexnormalform und danach in die Skolemnormalform."
@@ -44,5 +46,6 @@ export function PraedikatenlogikPage() {
 
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Baum } from '../components/Baum.jsx';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefeRotSchwarzBaum } from '../services/api.js';
-import { usePruefung } from '../SpielContext.jsx';
+import { Baum } from '../../components/Baum.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefeRotSchwarzBaum } from '../../services/api.js';
+import { usePruefung } from '../../SpielContext.jsx';
+import './RotSchwarzBaumStyle.css'
 
 const START_KNOTEN = {
   0: { wert: 67, istRot: false },
@@ -86,6 +87,7 @@ export function RotSchwarzBaumPage() {
   }
 
   return (
+      <div className= "rotschwarz-page">
     <RaetselSeite
       id="rot-schwarz-baum"
       aufgabe="Füge die Zahlen nacheinander ein, sodass am Ende wieder ein gültiger Rot-Schwarz-Baum steht. Klicke die Zahl an und dann einen freien Platz (+). Knoten im Baum kannst du auswählen, verschieben und umfärben."
@@ -121,5 +123,6 @@ export function RotSchwarzBaumPage() {
 
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }

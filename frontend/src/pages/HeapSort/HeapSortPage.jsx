@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Baum } from '../components/Baum.jsx';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefeHeapsort } from '../services/api.js';
-import { usePruefung } from '../SpielContext.jsx';
+import { Baum } from '../../components/Baum.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefeHeapsort } from '../../services/api.js';
+import { usePruefung } from '../../SpielContext.jsx';
+import './HeapSortStyle.css'
 
 const ANZAHL = 8;
 const EBENEN = 4;
@@ -65,6 +66,7 @@ export function HeapSortPage() {
   const plaetze = heap.map((wert) => ({ belegt: true, text: wert, label: String(wert), klasse: 'heap' }));
 
   return (
+      <div className = "heapsort-page">
     <RaetselSeite
       id="heapsort"
       aufgabe="Füge acht Zahlen von 0 bis 100 hinzu. Tausche verbundene Knoten, bis die größte Zahl in der Wurzel steht, und entnimm sie. Wiederhole das, bis der Heap leer ist."
@@ -101,5 +103,6 @@ export function HeapSortPage() {
 
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }
