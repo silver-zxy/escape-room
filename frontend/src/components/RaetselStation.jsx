@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 /**
@@ -28,31 +28,27 @@ export function RaetselStation({
                                    onSchliessen
                                }) {
     const navigate = useNavigate();
-    const [dialogText, setDialogText] = useState(null);
+
+    let dialogText = null;
+    if (aktiv) {
+        if (istFertig) {
+            dialogText = fertigNachricht;
+        } else if (istGesperrt) {
+            dialogText = gesperrtNachricht;
+        }
+    }
 
     useEffect(() => {
-        if (!aktiv) {
-            setDialogText(null);
-            return;
-        }
-
-        if (istFertig) {
-            setDialogText(fertigNachricht);
-            return;
-        }
-
-        if (istGesperrt) {
-            setDialogText(gesperrtNachricht);
+        if (!aktiv || istFertig || istGesperrt) {
             return;
         }
 
         // Rätsel ist offen -> direkt zur Rätsel-Seite navigieren
         if (onSchliessen) onSchliessen();
         navigate(pfad);
-    }, [aktiv, istFertig, istGesperrt, fertigNachricht, gesperrtNachricht, pfad, navigate, onSchliessen]);
+    }, [aktiv, istFertig, istGesperrt, pfad, navigate, onSchliessen]);
 
     function handleDialogSchliessen() {
-        setDialogText(null);
         if (onSchliessen) {
             onSchliessen();
         }
