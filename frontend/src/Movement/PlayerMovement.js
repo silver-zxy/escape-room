@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 
 const WALK_SPEED = 240; // Pixel pro Sekunde (entspricht walkSpeed = 4f)
 const RUN_SPEED = 420;  // Pixel pro Sekunde (entspricht runSpeed = 7f)
@@ -34,12 +34,12 @@ const RUN_SPEED = 420;  // Pixel pro Sekunde (entspricht runSpeed = 7f)
  * }} Aktueller Bewegungs-, Animations- und Interaktionszustand
  */
 export function PlayerMovement({
-                                      startPos = { x: 100, y: 240 },
-                                      bounds = { width: 800, height: 480, padding: 20 },
-                                      objekte = [],
-                                      externalLock = false,
-                                      onInteract
-                                  }) {
+                                   startPos = { x: 100, y: 240 },
+                                   bounds = { width: 800, height: 480, padding: 20 },
+                                   objekte = [],
+                                   externalLock = false,
+                                   onInteract
+                               }) {
     const [position, setPosition] = useState(startPos);
     const [direction, setDirection] = useState({ moveX: 0, moveY: 1 });
     const [isWalking, setIsWalking] = useState(false);
@@ -62,14 +62,14 @@ export function PlayerMovement({
      * Versucht die laufende Interaktion zu beenden (entspricht VersuchWegwerfen).
      * @returns {boolean} True, wenn die Interaktion erfolgreich beendet wurde
      */
-    function interaktionBeenden() {
+    const interaktionBeenden = useCallback(() => {
         if (!aktivesObjekt) return true;
         if (typeof aktivesObjekt.kannAbbrechen === 'function' && !aktivesObjekt.kannAbbrechen()) {
             return false;
         }
         setAktivesObjekt(null);
         return true;
-    }
+    }, [aktivesObjekt]);
 
     useEffect(() => {
         const keys = {};
@@ -164,7 +164,7 @@ export function PlayerMovement({
             window.removeEventListener('keydown', handleKeyDown);
             window.removeEventListener('keyup', handleKeyUp);
         };
-    }, [bounds.width, bounds.height, bounds.padding, movementLock, externalLock, aktivesObjekt, onInteract]);
+    }, [bounds.width, bounds.height, bounds.padding, movementLock, externalLock, aktivesObjekt, onInteract, interaktionBeenden]);
 
     return {
         position,
@@ -173,6 +173,7 @@ export function PlayerMovement({
         isRunning,
         nahesObjekt,
         aktivesObjekt,
-        istBeschaeftigt
+        istBeschaeftigt,
+        interaktionBeenden
     };
 }
