@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefeMasterTheorem } from '../services/api.js';
-import { usePruefung, useSpiel } from '../SpielContext.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefeMasterTheorem } from '../../services/api.js';
+import { usePruefung, useSpiel } from '../../SpielContext.jsx';
+import './MasterTheoremStyle.css'
 
 const AUFGABEN = [
   {
@@ -49,6 +50,7 @@ export function MasterTheoremPage() {
   }
 
   return (
+      <div className= "mastertheorem-page">
     <RaetselSeite id="master-theorem" aufgabe="Welcher Fall des Master-Theorems passt, und welche Laufzeit folgt daraus?">
       {AUFGABEN.map(({ formel, optionen }, i) => (
         <form key={formel} className="teil" onSubmit={(e) => handleSubmit(e, i)}>
@@ -71,5 +73,6 @@ export function MasterTheoremPage() {
       ))}
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }

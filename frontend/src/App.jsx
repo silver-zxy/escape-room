@@ -7,12 +7,12 @@ import { LoginPage } from './pages/LoginPage.jsx';
 import { RaumPage } from './pages/RaumPage.jsx';
 import { HinweisePage } from './pages/HinweisePage.jsx';
 import { HighscorePage } from './pages/HighscorePage.jsx';
-import { AussagenlogikPage } from './pages/AussagenlogikPage.jsx';
-import { PraedikatenlogikPage } from './pages/PraedikatenlogikPage.jsx';
-import { UnifizierungPage } from './pages/UnifizierungPage.jsx';
-import { MasterTheoremPage } from './pages/MasterTheoremPage.jsx';
-import { RotSchwarzBaumPage } from './pages/RotSchwarzBaumPage.jsx';
-import { HeapSortPage } from './pages/HeapSortPage.jsx';
+import { AussagenlogikPage } from './pages/Aussagenlogik/AussagenlogikPage.jsx';
+import { PraedikatenlogikPage } from './pages/Praedikatenlogik/PraedikatenlogikPage.jsx';
+import { UnifizierungPage } from './pages/Unifizierung/UnifizierungPage.jsx';
+import { MasterTheoremPage } from './pages/MasterTheorem/MasterTheoremPage.jsx';
+import { RotSchwarzBaumPage } from './pages/RotschwarzBaum/RotSchwarzBaumPage.jsx';
+import { HeapSortPage } from './pages/HeapSort/HeapSortPage.jsx';
 import { NichtGefundenPage } from './pages/NichtGefundenPage.jsx';
 
 /** Routen der Anwendung. Raum und Rätsel sind nur mit Anmeldung erreichbar. */

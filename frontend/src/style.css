@@ -1,28 +1,31 @@
 :root {
-  --rettung: #00753a;
+  --rettung: #00562BFF;
   --rettung-dunkel: #00562b;
   --flur: #dcf1e3;
   --rot: #b3261e;
   --blau: #005a9c;
-  --linie: #222;
+  --linie: #222222;
   --grau: #5b6462;
-  --wand: #e3e8e7;
+  --wand: rgb(255 255 255 / 0);
   --formel: "Cambria Math", "STIX Two Text", "STIX Two Math", "DejaVu Serif", serif;
   font-family: "Barlow", sans-serif;
   font-size: 17px;
   line-height: 1.5;
-  color: #000;
-  background: var(--wand);
+  color: #00562BFF;
+  background: var(--wand); /* Weiß*/
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body
+{
+  margin: 0;
+}
 h1, h2 { line-height: 1.15; margin: 0 0 0.6em; }
 h1 { font-size: 2rem; }
 h2 { font-size: 1.4rem; }
 p, ul, ol { margin: 0 0 1em; max-width: 70ch; }
 li { margin-bottom: 0.3em; }
-a { color: var(--rettung-dunkel); }
+a {color: #00562b; }
 code { font-family: var(--formel); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
 
@@ -32,7 +35,7 @@ code { font-family: var(--formel); white-space: nowrap; }
   align-items: center;
   gap: 0.4rem 2rem;
   padding: 0.7rem 1.5rem;
-  background: var(--rettung);
+  background: #00562BFF;
 }
 .kopf a, .kopf button { color: #fff; text-decoration: none; }
 .kopf :focus-visible { outline-color: #fff; }
@@ -42,7 +45,8 @@ code { font-family: var(--formel); white-space: nowrap; }
 .kopf button { background: none; border: 1px solid #fff; padding: 0.2rem 0.7rem; }
 .kopf button:hover { background: var(--rettung-dunkel); }
 
-main { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+#root {width: 100%; }
+main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .blatt { background: #fff; padding: 2rem; }
 .schmal { max-width: 480px; margin: 0 auto; }
 
@@ -52,11 +56,12 @@ button, .knopf {
   padding: 0.45rem 1rem;
   border: 1px solid var(--linie);
   border-radius: 3px;
-  background: #fff;
-  color: #000;
+  background: rgb(0 0 0 / 0.31);
+  border-color: transparent;
+  color: rgb(255 255 255);
   cursor: pointer;
 }
-button:where(:hover:not(:disabled)) { background: var(--wand); }
+button:where(:hover:not(:disabled)) { background: rgb(147 0 0); border-color: transparent}
 button:disabled { color: var(--grau); border-color: #aab2b0; cursor: not-allowed; }
 .primaer, .knopf { background: var(--rettung); border-color: var(--rettung); color: #fff; }
 .primaer:hover:not(:disabled) { background: var(--rettung-dunkel); }
@@ -68,8 +73,9 @@ input, select {
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--linie);
   border-radius: 3px;
-  background: #fff;
+  background: #ffffff;
   min-width: 0;
+
 }
 
 /* Startseite */
@@ -185,7 +191,7 @@ a.station:hover { background: var(--wand); }
 .zahl.erledigt { text-decoration: line-through; }
 .zahl[aria-pressed="true"] { background: var(--rettung); color: #fff; }
 
-.baum-rahmen { overflow-x: auto; border: 1px solid #aab2b0; padding: 0.5rem; }
+.baum-rahmen { overflow-x: auto; border: 1px solid rgb(170 178 176 / 0); padding: 0.5rem; }
 .baum { position: relative; }
 .baum svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .baum line { stroke: var(--linie); stroke-width: 2; vector-effect: non-scaling-stroke; }

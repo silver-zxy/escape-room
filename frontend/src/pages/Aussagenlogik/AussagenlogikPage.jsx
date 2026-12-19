@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { FormelFeld } from '../components/FormelFeld.jsx';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefeAussagenlogik } from '../services/api.js';
-import { usePruefung, useSpiel } from '../SpielContext.jsx';
-
+import { FormelFeld } from '../../components/FormelFeld.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefeAussagenlogik } from '../../services/api.js';
+import { usePruefung, useSpiel } from '../../SpielContext.jsx';
+import './AussagenlogikStyle.css';
 const SYMBOLE = ['∧', '∨', '¬', '(', ')'];
 
 /** Rätsel 1: KNF, DNF und Tautologie. Schaltet die Prädikatenlogik frei. */
@@ -21,7 +21,8 @@ export function AussagenlogikPage() {
   }
 
   return (
-    <RaetselSeite
+      <div className= "aussagenlogik-page">
+        <RaetselSeite
       id="aussagenlogik"
       aufgabe="Stelle die Wahrheitstabelle der Formel auf und lies die vollständige KNF und DNF daraus ab. Ist die Formel eine Tautologie?"
     >
@@ -63,5 +64,6 @@ export function AussagenlogikPage() {
 
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }

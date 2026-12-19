@@ -1,0 +1,229 @@
+.aussagenlogik-page {
+    --bg-card: rgb(0 0 0 / 0);
+    --bg-subtle: rgb(0 0 0 / 0);
+    --text-main: rgb(255 255 255);
+    --text-muted: #000000;
+    --border: rgb(0 0 0 / 0);
+    --primary: rgb(5 20 115 / 0.22);
+    --primary-hover: rgb(5 20 115 / 0.34);
+    --success: rgb(0 184 68 / 0.53);
+    --success-bg: #daffe4;
+    --error: #dc2626;
+    --error-bg: #ffdfdf;
+
+    background: transparent;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    color: var(--text-main);
+    font-family: "Lucida Calligraphy", "Apple Chancery", "Comic Sans MS", cursive;
+}
+
+
+.aussagenlogik-page .button,
+.aussagenlogik-page .select {
+    font-family: inherit;
+}
+
+/* Kopfbereich innerhalb der RaetselSeite */
+.aussagenlogik-page .raetsel-kopf {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.aussagenlogik-page .raetsel-kopf h1,
+.aussagenlogik-page .raetsel-kopf h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.aussagenlogik-page .blatt {
+    background-image: url("https://cdn.pixabay.com/photo/2015/12/01/15/43/black-1072366_1280.jpg");  /* Rätsel-hintergrund*/
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.blatt:has(.aussagenlogik-page),
+.aussagenlogik-page .aufgabe {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.aussagenlogik-page,
+.aussagenlogik-page * {
+    font-family: "Lucida Calligraphy", "Apple Chancery", "Comic Sans MS", cursive !important;
+    letter-spacing: 0.03em;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+
+/* Hauptformel (.formel in AussagenlogikPage.jsx) */
+.aussagenlogik-page .formel {
+    display: block;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.25rem;
+    font-weight: bold;
+    background-color: transparent;
+    border: 1px solid rgb(255 255 255 / 0);
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+
+/* Aufgaben-Karten (.teil in AussagenlogikPage.jsx & FormelFeld.jsx) */
+.aussagenlogik-page .teil {
+    background-color: transparent;
+    border: 2px solid rgb(226 232 240 / 0);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.aussagenlogik-page .teil.fertig {
+    border-color: var(--success);
+    background-color: var(--success-bg);
+}
+
+.aussagenlogik-page .teil label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+/* Badge für gelöste Teilaufgaben (.haken in AussagenlogikPage.jsx) */
+.aussagenlogik-page .haken {
+    background-color: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* Eingabefeld / Dropdown + Prüfen-Button (.zeile in AussagenlogikPage.jsx) */
+.aussagenlogik-page .zeile {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.aussagenlogik-page .zeile input
+{
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    font-size: 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: transparent; /*Input Felder*/
+    color: var(--text-main);
+}
+
+.aussagenlogik-page .zeile select {
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background-color: rgb(0 0 0 / 0.81);
+    color: var(--text-main);
+}
+
+.aussagenlogik-page .zeile select option {
+    background-color: rgb(0 0 0 / 0);
+    color: #ffffff;
+}
+
+.aussagenlogik-page .zeile input {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.aussagenlogik-page .zeile input:focus,
+.aussagenlogik-page .zeile select:focus {
+    outline: none;
+    border-color: rgb(0 0 0 / 0.29);
+}
+
+/* Prüfen-Button (.primaer in AussagenlogikPage.jsx) */
+.aussagenlogik-page .primaer {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.aussagenlogik-page .primaer:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Symbol-Leiste in FormelFeld.jsx */
+.aussagenlogik-page .symbole {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.aussagenlogik-page .symbole button {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aussagenlogik-page .symbole button:hover {
+    background-color: rgb(226 232 240 / 0);
+    border-color: rgb(148 163 184 / 0);
+}
+
+/* Rückmeldungs-Box (Meldung.jsx) */
+.aussagenlogik-page .meldung {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: #dfffed;
+    border: 1px solid rgb(25 179 85);
+    color: rgb(25 179 85);
+}
+
+.aussagenlogik-page .meldung.erfolg,
+.aussagenlogik-page .meldung.richtig {
+    background-color: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.aussagenlogik-page .meldung.fehler,
+.aussagenlogik-page .meldung.falsch {
+    background-color: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+}

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Baum } from '../components/Baum.jsx';
-import { Meldung } from '../components/Meldung.jsx';
-import { RaetselSeite } from '../components/RaetselSeite.jsx';
-import { pruefeHeapsort } from '../services/api.js';
-import { usePruefung } from '../SpielContext.jsx';
+import { Baum } from '../../components/Baum.jsx';
+import { Meldung } from '../../components/Meldung.jsx';
+import { RaetselSeite } from '../../components/RaetselSeite.jsx';
+import { pruefeHeapsort } from '../../services/api.js';
+import { usePruefung } from '../../SpielContext.jsx';
+import './HeapSortStyle.css'
 
 const ANZAHL = 8;
 const EBENEN = 4;
@@ -65,6 +66,7 @@ export function HeapSortPage() {
   const plaetze = heap.map((wert) => ({ belegt: true, text: wert, label: String(wert), klasse: 'heap' }));
 
   return (
+      <div className = "heapsort-page">
     <RaetselSeite
       id="heapsort"
       aufgabe="Füge acht Zahlen von 0 bis 100 hinzu. Tausche verbundene Knoten, bis die größte Zahl in der Wurzel steht, und entnimm sie. Wiederhole das, bis der Heap leer ist."
@@ -81,25 +83,28 @@ export function HeapSortPage() {
           value={eingabe}
           onChange={(e) => setEingabe(e.target.value)}
         />
-        <button type="submit" disabled={vollstaendig}>Hinzufügen</button>
+        <button type="submit" className= "sekundaer" disabled={vollstaendig}>Hinzufügen</button>
         <span>{heap.length + sortiert.length} von {ANZAHL}</span>
       </form>
 
       <Baum plaetze={plaetze} ebenen={EBENEN} ausgewaehlt={ausgewaehlt} onKlick={handleKlick} wurzelUnten={wurzelUnten} />
 
-      <div className="werkzeuge">
+      <div className="werkzeuge werkzeuge unten">
         <button type="button" className="primaer" disabled={!vollstaendig || !wurzelIstMaximum} onClick={handleEntnehmen}>
           Wurzel entnehmen
         </button>
-        <button type="button" onClick={() => setWurzelUnten(!wurzelUnten)}>
+        <div className= "werkzeuge-gruppe">
+        <button type="button" className="sekundaer" onClick={() => setWurzelUnten(!wurzelUnten)}>
           {wurzelUnten ? 'Wurzel nach oben' : 'Wurzel nach unten'}
         </button>
-        <button type="button" onClick={handleReset}>Zurücksetzen</button>
+        <button type="button" className="sekundaer" onClick={handleReset}>Zurücksetzen</button>
+        </div>
       </div>
 
       <p>Sortierte Liste: <output className="liste">{sortiert.length ? sortiert.join(', ') : 'noch leer'}</output></p>
 
       <Meldung meldung={meldung} />
     </RaetselSeite>
+      </div>
   );
 }
