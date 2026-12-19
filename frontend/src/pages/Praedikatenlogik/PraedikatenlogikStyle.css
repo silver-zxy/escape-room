@@ -2,10 +2,23 @@
     max-width: 850px;
     margin: 2rem auto;
     padding: 2rem;
-    background-color: #ffffff;
+    background-color: transparent;
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    color: #1e293b;
+    color: #ffffff;
+}
+
+.praedikatenlogik-page, .praedikatenlogik-page * {
+    font-family:"Bradley Hand ITC", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+    letter-spacing: 0.03px;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.praedikatenlogik-page .blatt {
+    background-image: url("https://static.vecteezy.com/ti/fotos-kostenlos/p2/27815346-dunkel-holz-hintergrund-textur-rustikal-holzern-fussboden-texturiert-hintergrund-kostenlos-foto.jpg");
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 .praedikatenlogik-page h2 {
@@ -15,8 +28,8 @@
 
 /* Hauptformel (.formel in PraedikatenlogikPage.jsx) */
 .praedikatenlogik-page .formel {
-    background-color: #f8fafc;
-    border: 2px solid #cbd5e1;
+    background-color: rgb(0 0 0 / 0.08);
+    border: 2px solid rgb(203 213 225 / 0);
     border-radius: 8px;
     padding: 1rem 1.2rem;
     margin: 1.25rem 0 1.5rem;
@@ -63,20 +76,23 @@
     flex: 1;
     padding: 0.65rem 0.8rem;
     font-size: 1rem;
-    border: 2px solid #cbd5e1;
+    border: 2px solid rgb(203 213 225 / 0);
     border-radius: 6px;
     font-family: "Courier New", Courier, monospace;
+    background: transparent;
+    color: #ffffff;
 }
 
 .praedikatenlogik-page .zeile input:focus {
     outline: none;
-    border-color: #2563eb;
+    background-color: rgb(0 0 0 / 0.22);
+    border-color: rgb(0 0 0 / 0.06);
 }
 
 /* Grüner Prüfen-Button (.primaer in FormelFeld.jsx) */
 .praedikatenlogik-page .primaer {
     padding: 0.65rem 1.2rem;
-    background-color: #16a34a;
+    background-color: rgb(0 0 0 / 0.31);
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -87,7 +103,7 @@
 }
 
 .praedikatenlogik-page .primaer:hover {
-    background-color: #15803d;
+    background-color: rgb(0 0 0 / 0.42);
 }
 
 /* Sonderzeichen-Leiste (.symbole in FormelFeld.jsx) */
@@ -103,8 +119,8 @@
     padding: 0.4rem 0.9rem;
     font-size: 1.05rem;
     font-weight: bold;
-    background-color: #e2e8f0;
-    border: 1px solid #94a3b8;
+    background-color: rgb(0 0 0 / 0);
+    border: 1px solid rgb(148 163 184 / 0);
     border-radius: 6px;
     cursor: pointer;
 }
@@ -119,8 +135,9 @@
     padding: 0.9rem 1.1rem;
     border-radius: 8px;
     font-weight: 600;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
+    background-color: rgb(223 255 237);
+    border: 1px solid rgb(25 179 85);
+    color: rgb(25 179 85);
 }
 
 .praedikatenlogik-page .meldung.fehler,

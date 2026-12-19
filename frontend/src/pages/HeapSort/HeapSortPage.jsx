@@ -83,20 +83,22 @@ export function HeapSortPage() {
           value={eingabe}
           onChange={(e) => setEingabe(e.target.value)}
         />
-        <button type="submit" disabled={vollstaendig}>Hinzufügen</button>
+        <button type="submit" className= "sekundaer" disabled={vollstaendig}>Hinzufügen</button>
         <span>{heap.length + sortiert.length} von {ANZAHL}</span>
       </form>
 
       <Baum plaetze={plaetze} ebenen={EBENEN} ausgewaehlt={ausgewaehlt} onKlick={handleKlick} wurzelUnten={wurzelUnten} />
 
-      <div className="werkzeuge">
+      <div className="werkzeuge werkzeuge unten">
         <button type="button" className="primaer" disabled={!vollstaendig || !wurzelIstMaximum} onClick={handleEntnehmen}>
           Wurzel entnehmen
         </button>
-        <button type="button" onClick={() => setWurzelUnten(!wurzelUnten)}>
+        <div className= "werkzeuge-gruppe">
+        <button type="button" className="sekundaer" onClick={() => setWurzelUnten(!wurzelUnten)}>
           {wurzelUnten ? 'Wurzel nach oben' : 'Wurzel nach unten'}
         </button>
-        <button type="button" onClick={handleReset}>Zurücksetzen</button>
+        <button type="button" className="sekundaer" onClick={handleReset}>Zurücksetzen</button>
+        </div>
       </div>
 
       <p>Sortierte Liste: <output className="liste">{sortiert.length ? sortiert.join(', ') : 'noch leer'}</output></p>

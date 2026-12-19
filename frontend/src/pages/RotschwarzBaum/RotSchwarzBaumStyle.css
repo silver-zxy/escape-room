@@ -4,9 +4,13 @@
     padding: 2rem;
     background-color: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0);
     text-align: center;
-    color: #1e293b;
+    color: #ffffff;
+}
+
+.rotschwarz-page .blatt {
+    background-image: url("https://greenmeup.de/cdn/shop/files/efeutute_vor_dunkler-Wand-im-Buero.webp?v=1721029636&width=1500");
 }
 
 .rotschwarz-page h2 {
@@ -31,9 +35,9 @@
 /* Einzufügende Zahlen-Buttons (.zahl & .erledigt) */
 .rotschwarz-page .zahl {
     padding: 0.45rem 1rem;
-    border: 1px solid #f97316;
+    border: 1px solid #a84d0f;
     border-radius: 6px;
-    background-color: #fed7aa;
+    background-color: #ffa246;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
@@ -77,7 +81,7 @@
 
 /* 2. Button: Schwarz färben */
 .rotschwarz-page .werkzeuge:last-of-type button:nth-child(2) {
-    background-color: #1e293b;
+    background-color: rgb(255 255 255 / 0.69);
     color: #ffffff;
     border: 1px solid #0f172a;
 }
@@ -89,8 +93,8 @@
 /* 3. Button: Zurücksetzen */
 .rotschwarz-page .werkzeuge:last-of-type button:nth-child(3) {
     background-color: #f1f5f9;
-    color: #1e293b;
-    border: 1px solid #94a3b8;
+    color: #ffffff;
+    border: 1px solid #ffffff;
 }
 
 .rotschwarz-page .werkzeuge:last-of-type button:nth-child(3):hover:not(:disabled) {
@@ -106,7 +110,7 @@
 .rotschwarz-page .werkzeuge .primaer {
     padding: 0.55rem 1.2rem;
     border-radius: 6px;
-    background-color: #16a34a;
+    background-color: rgb(22 163 74 / 0.37);
     color: #ffffff;
     border: none;
     font-weight: 600;
@@ -114,7 +118,7 @@
 }
 
 .rotschwarz-page .werkzeuge .primaer:hover:not(:disabled) {
-    background-color: #15803d;
+    background-color: rgb(21 128 61 / 0.58);
 }
 
 /* 5-Ebenen-Baum-Bereich */
@@ -169,9 +173,9 @@
     padding: 0.9rem 1.1rem;
     border-radius: 8px;
     font-weight: 600;
-    background-color: #eff6ff;
-    border: 1px solid #3b82f6;
-    color: #1d4ed8;
+    background-color: #f0fdf4;
+    border: 1px solid #22c55e;
+    color: #15803d;
 }
 
 .rotschwarz-page .meldung.fehler,

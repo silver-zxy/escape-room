@@ -2,9 +2,9 @@
     max-width: 850px;
     margin: 2rem auto;
     padding: 2rem;
-    background-color: #ffffff;
+    background-color: rgb(255 255 255 / 0);
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0);
     color: #1e293b;
 }
 
@@ -15,8 +15,8 @@
 
 /* Beide Formeln (.formel und .formel.links in UnifizierungPage.jsx) */
 .unifizierung-page .formel {
-    background-color: #f8fafc;
-    border: 2px solid #cbd5e1;
+    background-color: rgb(248 250 252 / 0);
+    border: 2px solid rgb(203 213 225 / 0);
     border-radius: 8px;
     padding: 1rem 1.2rem;
     margin: 0.9rem 0;
@@ -24,6 +24,11 @@
     font-weight: 600;
     font-family: "Courier New", Courier, monospace;
     word-break: break-word;
+}
+.unifizierung-page .blatt {
+    background-image: url("https://wallpapers.com/images/featured/weiss-hd-fwppm36kot0dfpxt.jpg");
+    width: 100%;
+    max-width: 900px;
 }
 
 .unifizierung-page .formel.links {
@@ -42,6 +47,11 @@
     margin-bottom: 0.45rem;
     font-weight: 600;
 }
+.unifizierung-page .knopf {
+    background-color: rgb(255 255 255 / 0.31);
+    border-color: rgb(255 255 255 / 0.31);
+    color: #1E293BFF;
+}
 
 /* Badge für erledigte Aufgabe (.haken) */
 .unifizierung-page .haken {
@@ -53,6 +63,13 @@
     text-transform: uppercase;
     padding: 0.2rem 0.6rem;
     border-radius: 6px;
+}
+
+.unifizierung-page,
+.unifizierung-page * {
+    font-family: "Gabriola", cursive;;
+    letter-spacing: 0.03px;
+    text-shadow:  0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 /* Eingabefeld & Prüfen-Button (.zeile in FormelFeld.jsx) */
@@ -79,8 +96,8 @@
 /* Grüner Prüfen-Button (.primaer) */
 .unifizierung-page .primaer {
     padding: 0.65rem 1.3rem;
-    background-color: #16a34a;
-    color: #ffffff;
+    background-color: rgb(255 255 255 / 0.31);
+    color: #1e293b;
     border: none;
     border-radius: 6px;
     font-size: 1rem;
@@ -90,7 +107,7 @@
 }
 
 .unifizierung-page .primaer:hover {
-    background-color: #15803d;
+    background-color: rgb(255 255 255 / 0.42);
 }
 
 /* Hilfszeichen-Leiste (.symbole in FormelFeld.jsx) */
@@ -106,9 +123,10 @@
     padding: 0.4rem 0.85rem;
     font-size: 1rem;
     font-weight: bold;
-    background-color: #e2e8f0;
-    border: 1px solid #94a3b8;
+    background-color: rgb(226 232 240 / 0);
+    border: 1px solid rgb(0 0 0 / 0);
     border-radius: 6px;
+    color: #000000;
     cursor: pointer;
 }
 
@@ -122,8 +140,9 @@
     padding: 0.9rem 1.1rem;
     border-radius: 8px;
     font-weight: 600;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
+    background-color: #dfffed;
+    border: 1px solid #00B84487;
+    color: #00B84487;
 }
 
 .unifizierung-page .meldung.fehler,
