@@ -115,9 +115,9 @@ export function RotSchwarzBaumPage() {
       <Baum plaetze={knoten.map(darstellung)} ebenen={EBENEN} ausgewaehlt={ausgewaehlt} onKlick={handleKlick} />
 
       <div className="werkzeuge">
-        <button type="button" disabled={ausgewaehlt === null} onClick={() => faerben(true)}>Rot färben</button>
-        <button type="button" disabled={ausgewaehlt === null} onClick={() => faerben(false)}>Schwarz färben</button>
-        <button type="button" disabled={fertig} onClick={zuruecksetzen}>Zurücksetzen</button>
+        <button type="button" disabled={ausgewaehlt === null} className= "rot" onClick={() => faerben(true)}>Rot färben</button>
+        <button type="button" disabled={ausgewaehlt === null} className= "schwarz" onClick={() => faerben(false)}>Schwarz färben</button>
+        <button type="button" disabled={fertig} className= "schwarz" onClick={zuruecksetzen}>Zurücksetzen</button>
         <button type="button" disabled={fertig} className="primaer" onClick={handlePruefen}>Prüfen</button>
       </div>
 

@@ -1,5 +1,5 @@
 :root {
-  --rettung: #00753a;
+  --rettung: #00562BFF;
   --rettung-dunkel: #00562b;
   --flur: #dcf1e3;
   --rot: #b3261e;
@@ -11,7 +11,7 @@
   font-family: "Barlow", sans-serif;
   font-size: 17px;
   line-height: 1.5;
-  color: #000;
+  color: #00562BFF;
   background: var(--wand); /* Weiß*/
 }
 
@@ -25,7 +25,7 @@ h1 { font-size: 2rem; }
 h2 { font-size: 1.4rem; }
 p, ul, ol { margin: 0 0 1em; max-width: 70ch; }
 li { margin-bottom: 0.3em; }
-a {color:  #007e40; }
+a {color: #00562b; }
 code { font-family: var(--formel); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
 
@@ -35,7 +35,7 @@ code { font-family: var(--formel); white-space: nowrap; }
   align-items: center;
   gap: 0.4rem 2rem;
   padding: 0.7rem 1.5rem;
-  background: var(--rettung);
+  background: #00562BFF;
 }
 .kopf a, .kopf button { color: #fff; text-decoration: none; }
 .kopf :focus-visible { outline-color: #fff; }
@@ -61,7 +61,7 @@ button, .knopf {
   color: rgb(255 255 255);
   cursor: pointer;
 }
-button:where(:hover:not(:disabled)) { background: rgb(0 0 0 / 0.42); border-color: transparent}
+button:where(:hover:not(:disabled)) { background: rgb(147 0 0); border-color: transparent}
 button:disabled { color: var(--grau); border-color: #aab2b0; cursor: not-allowed; }
 .primaer, .knopf { background: var(--rettung); border-color: var(--rettung); color: #fff; }
 .primaer:hover:not(:disabled) { background: var(--rettung-dunkel); }
