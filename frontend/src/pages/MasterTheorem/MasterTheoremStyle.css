@@ -1,16 +1,16 @@
 .mastertheorem-page {
-    --bg-page: #f1f5f9;
-    --bg-card: rgb(255 255 255);
-    --bg-formula: #f8fafc;
-    --text-main: #f3f1f9;
-    --text-muted: #ffffff;
-    --border: rgb(0 0 0 / 0);
-    --primary: #000000;
-    --primary-hover: #1d4ed8;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
+    --bg-page: #ffffff;
+    --bg-card: rgb(0 0 0 / 0);
+    --bg-formula: rgb(0 0 0 / 0);
+    --text-main: #000000;
+    --text-muted: #000000;
+    --border: rgb(34 197 94 / 0);
+    --primary: rgb(255 255 255 / 0.15);
+    --primary-hover: rgb(255 255 255 / 0.42);
+    --success: rgb(0 184 68 / 0.53);
+    --success-bg: #daffe4;
     --error: #dc2626;
-    --error-bg: #fef2f2;
+    --error-bg: #ffdfdf;
 
     width: 100%;
     max-width: 680px;
@@ -26,6 +26,21 @@ body {
     padding: 2rem 1rem;
     display: flex;
     justify-content: center;
+}
+
+.mastertheorem-page,
+.mastertheorem-page * {
+    font-family: 'Segoe Script', 'Snell Roundhand', 'Brush Script MT', 'Apple Chancery', cursive !important;
+    letter-spacing: 0.03rem;
+    text-shadow:  0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.mastertheorem-page .blatt {
+    background-image: url("https://muster-vorlage.ch/wp-content/uploads/2019/06/Vorlage-Altes-Papier-Version-6-mit-Siegel.jpg");
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 /* Kopfbereich */
@@ -59,7 +74,7 @@ body {
 .mastertheorem-page .equation-card,
 .mastertheorem-page .teil {
     background-color: var(--bg-card);
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgb(226 232 240 / 0);
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -100,10 +115,10 @@ body {
     font-family: "Courier New", Courier, monospace;
     font-size: 1.15rem;
     font-weight: bold;
-    background-color: var(--bg-formula);
+    background-color: rgb(0 0 0 / 0);
     padding: 0.4rem 0.8rem;
     border-radius: 6px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgb(226 232 240 / 0);
 }
 
 /* Dropdown + Button nebeneinander */
@@ -121,7 +136,7 @@ body {
     font-size: 0.95rem;
     font-family: inherit;
     color: var(--text-main);
-    background-color: var(--bg-card);
+    background-color: rgb(255 255 255 / 0.27);
     border: 1.5px solid var(--border);
     border-radius: 8px;
     cursor: pointer;
@@ -136,7 +151,7 @@ body {
 .mastertheorem-page .check-btn,
 .mastertheorem-page .primaer {
     background-color: var(--primary);
-    color: white;
+    color: #000000;
     border: none;
     border-radius: 8px;
     padding: 0.65rem 1.25rem;

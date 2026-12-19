@@ -4,9 +4,9 @@
   --flur: #dcf1e3;
   --rot: #b3261e;
   --blau: #005a9c;
-  --linie: #222;
+  --linie: #222222;
   --grau: #5b6462;
-  --wand: #ffffff;
+  --wand: rgb(255 255 255 / 0);
   --formel: "Cambria Math", "STIX Two Text", "STIX Two Math", "DejaVu Serif", serif;
   font-family: "Barlow", sans-serif;
   font-size: 17px;
@@ -25,7 +25,7 @@ h1 { font-size: 2rem; }
 h2 { font-size: 1.4rem; }
 p, ul, ol { margin: 0 0 1em; max-width: 70ch; }
 li { margin-bottom: 0.3em; }
-a { color: var(--rettung-dunkel); }
+a {color:  #007e40; }
 code { font-family: var(--formel); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
 
@@ -56,11 +56,12 @@ button, .knopf {
   padding: 0.45rem 1rem;
   border: 1px solid var(--linie);
   border-radius: 3px;
-  background: rgb(0 0 0 / 0.38);
-  color: #ffffff;
+  background: rgb(0 0 0 / 0.31);
+  border-color: transparent;
+  color: rgb(255 255 255);
   cursor: pointer;
 }
-button:where(:hover:not(:disabled)) { background: var(--wand); }
+button:where(:hover:not(:disabled)) { background: rgb(0 0 0 / 0.42); border-color: transparent}
 button:disabled { color: var(--grau); border-color: #aab2b0; cursor: not-allowed; }
 .primaer, .knopf { background: var(--rettung); border-color: var(--rettung); color: #fff; }
 .primaer:hover:not(:disabled) { background: var(--rettung-dunkel); }
@@ -72,8 +73,9 @@ input, select {
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--linie);
   border-radius: 3px;
-  background: #fff;
+  background: #ffffff;
   min-width: 0;
+
 }
 
 /* Startseite */
@@ -189,7 +191,7 @@ a.station:hover { background: var(--wand); }
 .zahl.erledigt { text-decoration: line-through; }
 .zahl[aria-pressed="true"] { background: var(--rettung); color: #fff; }
 
-.baum-rahmen { overflow-x: auto; border: 1px solid #aab2b0; padding: 0.5rem; }
+.baum-rahmen { overflow-x: auto; border: 1px solid rgb(170 178 176 / 0); padding: 0.5rem; }
 .baum { position: relative; }
 .baum svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .baum line { stroke: var(--linie); stroke-width: 2; vector-effect: non-scaling-stroke; }

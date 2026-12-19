@@ -1,15 +1,15 @@
 .aussagenlogik-page {
-    --bg-card: rgb(0 0 0 / 0.34);
+    --bg-card: rgb(0 0 0 / 0);
     --bg-subtle: rgb(0 0 0 / 0);
-    --text-main: #ffffff;
-    --text-muted: #ffffff;
+    --text-main: rgb(255 255 255);
+    --text-muted: #000000;
     --border: rgb(0 0 0 / 0);
-    --primary: rgb(5 20 115 / 0.56);
-    --primary-hover: #1d4ed8;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
+    --primary: rgb(5 20 115 / 0.22);
+    --primary-hover: rgb(5 20 115 / 0.34);
+    --success: rgb(0 184 68 / 0.53);
+    --success-bg: #daffe4;
     --error: #dc2626;
-    --error-bg: #fef2f2;
+    --error-bg: #ffdfdf;
 
     background: transparent;
     width: 100%;
@@ -58,13 +58,18 @@
 }
 
 .aussagenlogik-page,
+.aussagenlogik-page * {
+    font-family: "Lucida Calligraphy", "Apple Chancery", "Comic Sans MS", cursive !important;
+    letter-spacing: 0.03em;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
+}
 
 
 /* Hauptformel (.formel in AussagenlogikPage.jsx) */
 .aussagenlogik-page .formel {
     display: block;
     text-align: center;
-    font-family: "Courier New", Courier, serif;
+    font-family: "Courier New", Courier, monospace;
     font-size: 1.25rem;
     font-weight: bold;
     background-color: transparent;
@@ -118,15 +123,30 @@
     margin-bottom: 0.75rem;
 }
 
-.aussagenlogik-page .zeile input,
+.aussagenlogik-page .zeile input
+{
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    font-size: 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: transparent; /*Input Felder*/
+    color: var(--text-main);
+}
+
 .aussagenlogik-page .zeile select {
     flex: 1;
     padding: 0.65rem 0.85rem;
     font-size: 1rem;
     border: 2px solid var(--border);
     border-radius: 8px;
-    background-color: var(--bg-card); /*Input Felder*/
+    background-color: rgb(0 0 0 / 0.81);
     color: var(--text-main);
+}
+
+.aussagenlogik-page .zeile select option {
+    background-color: rgb(0 0 0 / 0);
+    color: #ffffff;
 }
 
 .aussagenlogik-page .zeile input {
@@ -136,7 +156,7 @@
 .aussagenlogik-page .zeile input:focus,
 .aussagenlogik-page .zeile select:focus {
     outline: none;
-    border-color: var(--primary);
+    border-color: rgb(0 0 0 / 0.29);
 }
 
 /* Prüfen-Button (.primaer in AussagenlogikPage.jsx) */
@@ -189,9 +209,9 @@
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 600;
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border);
-    color: var(--text-main);
+    background-color: #dfffed;
+    border: 1px solid rgb(25 179 85);
+    color: rgb(25 179 85);
 }
 
 .aussagenlogik-page .meldung.erfolg,
